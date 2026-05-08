@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kera Lili | Site officiel</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #24304a;
+      --muted: #6a7590;
+      --primary: #2e6fb7;
+      --accent: #d87fb0;
+      --accent-soft: rgba(216, 127, 176, 0.16);
+      --card: #fff9fd;
+      --line: #eadff0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(216,127,176,0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(46,111,183,0.10), transparent 24%),
+        linear-gradient(180deg, #ffffff 0%, #fff8fc 100%);
+      line-height: 1.6;
+    }
+    .container {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      border-radius: 16px;
+      background: white;
+      padding: 4px;
+      border: 1px solid rgba(216,127,176,0.45);
+      box-shadow: 0 10px 24px rgba(46,111,183,0.10);
+    }
+    .brand-name {
+      font-size: 1.05rem;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .hero {
+      padding: 68px 0 42px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.4rem, 5vw, 4.3rem);
+      line-height: 1.02;
+      color: var(--text);
+    }
+    .accent { color: var(--primary); }
+    p.lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 62ch;
+    }
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+    }
+    .btn.primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 10px 24px rgba(46,111,183,0.18);
+    }
+    .btn.secondary {
+      color: var(--primary);
+      background: white;
+    }
+    .hero-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fff7fc 100%);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.06);
+    }
+    .hero-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+    }
+    .hero-card ul {
+      padding-left: 18px;
+      margin: 0;
+      color: var(--muted);
+    }
+    section { padding: 28px 0; }
+    .section-title {
+      font-size: 1.6rem;
+      margin: 0 0 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: linear-gradient(180deg, #ffffff 0%, var(--card) 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .about-wrap,
+    .contact-box {
+      background: linear-gradient(180deg, #ffffff 0%, #fff7fb 100%);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.04);
+    }
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .contact-box strong { display: block; margin-bottom: 6px; }
+    .service-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 10px 10px 0;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(46,111,183,0.08);
+      border: 1px solid rgba(46,111,183,0.10);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .service-chip::before {
+      content: "•";
+      color: var(--accent);
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+    footer {
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    @media (max-width: 820px) {
+      .hero-grid, .grid-3, .contact-box {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding-top: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <img class="logo-img" src="sandbox:/mnt/data/logo%20kera%20lili.png" alt="Logo Kera Lili">
+          <div>
+            <div class="brand-name">Kera Lili</div>
+            <span class="brand-sub">Design • Décoration • Expérience événementielle</span>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#apropos">À propos</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Design • Décoration • Expérience événementielle</span>
+          <h1>Des événements <span class="accent">élégants</span> et mémorables.</h1>
+          <p class="lead">
+            Kera Lili imagine des ambiances raffinées pour sublimer vos événements avec style,
+            douceur et professionnalisme.
+          </p>
+          <div class="buttons">
+            <a class="btn primary" href="#contact">Nous contacter</a>
+            <a class="btn secondary" href="#services">Découvrir les services</a>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;">
+            <a href="https://www.instagram.com/kera.lili.1?igsh=Y2pxY2N5ZHJpMGI=" target="_blank" style="display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;text-decoration:none;background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af,#515bd4);color:white;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,0.10);">
+              Instagram
+            </a>
+
+            <a href="https://www.tiktok.com/@kra.lili?_r=1&_t=ZS-96A5mw5HKqb" target="_blank" style="display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;text-decoration:none;background:#111827;color:white;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,0.10);">
+              TikTok
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h2>Nos services</h2>
+          <div>
+            <span class="service-chip">Espaces photos premium</span>
+            <span class="service-chip">Caméra 360</span>
+            <span class="service-chip">Décoration événementielle</span>
+            <span class="service-chip">Branding événementiel</span>
+            <span class="service-chip">Photo Booth Premium</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 class="section-title">Services</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Espaces photos premium</h3>
+          <p>Des décors élégants pour des photos inoubliables.</p>
+        </div>
+        <div class="card">
+          <h3>Caméra 360</h3>
+          <p>Une animation moderne et immersive pour vos invités.</p>
+        </div>
+        <div class="card">
+          <h3>Décoration & branding</h3>
+          <p>Une identité visuelle cohérente pour vos cérémonies et réceptions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="apropos">
+      <h2 class="section-title">À propos</h2>
+      <div class="about-wrap">
+        <p style="margin:0;color:var(--muted)">
+          Kera Lili accompagne les particuliers, entreprises et organisateurs d’événements avec
+          des prestations soignées, créatives et adaptées à chaque projet.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-box">
+        <div>
+          <strong>Kera Lili</strong>
+          <span>78 184 41 54</span>
+        </div>
+        <div>
+          <strong>Téléphone</strong>
+          <span>76 755 95 39</span>
+        </div>
+        <div>
+          <strong>Email</strong>
+          <span>contact@keralili.com</span>
+        </div>
+        <div>
+          <strong>Disponibilité</strong>
+          <span>Sur rendez-vous</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Kera Lili — Design • Décoration • Expérience événementielle
+  </footer>
+</body>
+</html>
